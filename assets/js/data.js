@@ -28,7 +28,7 @@ const LABELS = {
   stage:{planning:'Планирование',setup:'Настройка',training:'Обучение',production:'Запуск'},
   priority:{critical:'Критический',high:'Высокий',medium:'Средний',low:'Низкий'},
   incidentStatus:{new:'Новый',in_progress:'В работе',resolved:'Решён'},
-  sla:{on_track:'В срок',breached:'Просрочен',met:'Решён вовремя'},
+  sla:{unknown:'Нет данных',on_track:'В срок',breached:'Просрочен',met:'Решён вовремя'},
   type:{corrective:'Корректирующее',adaptive:'Адаптивное',perfective:'Совершенствующее',preventive:'Профилактическое'},
   requestStatus:{new:'Новая',planned:'Запланирована',done:'Выполнена'},
   level:{patch:'Исправления',minor:'Улучшения',major:'Крупное обновление'}

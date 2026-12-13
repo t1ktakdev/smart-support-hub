@@ -1,10 +1,14 @@
 'use strict';
 const incidents=getData('incidents'),deployments=getData('deployments'),requests=getData('requests');
-const open=incidents.filter(x=>x.status!=='resolved');
+const sla = getSlaSummary(incidents);
 document.querySelector('#kpiDeployments').textContent=deployments.filter(x=>x.stage!=='production').length;
-document.querySelector('#kpiIncidents').textContent=open.length;
-document.querySelector('#kpiBreach').textContent=`Просрочено: ${open.filter(x=>getSlaState(x)==='breached').length}`;
-document.querySelector('#kpiSla').textContent=getSlaPercent(incidents)+'%';
+document.querySelector('#kpiIncidents').textContent=sla.open;
+document.querySelector('#kpiBreach').textContent=`Просрочено: ${sla.overdue}`;
+const slaResult = sla.percent;
+document.querySelector('#kpiSlaDetail').textContent =
+  'В срок: ' + sla.met + ' из ' + sla.evaluated + ' решённых' +
+  (sla.unknown ? ' · Нет данных: ' + sla.unknown : '');
+document.querySelector('#kpiSla').textContent = slaResult === null ? 'Нет данных' : slaResult + '%';
 document.querySelector('#kpiRelease').textContent=latestRelease()?.version||'Нет выпусков';
 const recent=document.querySelector('#recentIncidents');const latestIncidents=[...incidents].sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)).slice(0,5);
 recent.innerHTML=latestIncidents.length?latestIncidents.map(i=>`<a class="compact-item" href="incidents.html"><span class="compact-icon">◎</span><span class="compact-main"><strong>${escapeHTML(i.title)}</strong><small>${escapeHTML(i.id)} · ${formatDateTime(i.createdAt)}</small></span>${badge(safeValue('incidentStatus',i.status),i.status==='resolved'?'green':i.priority==='critical'?'red':'blue')}</a>`).join(''):'<div class="empty">Пока нет обращений</div>';
